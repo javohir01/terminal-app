@@ -19,10 +19,10 @@ def add_task():
 
 def view_tasks():
     if not tasks:
-        print("❌ Hech qanday vazifa yo‘q.")
+        print("❌ Tasks list is empty.")
         return
     
-    print("\n📋 Vazifalar:")
+    print("\n📋 Tasks:")
 
     if tasks and len(tasks) > 0:
         print("Current Tasks:")
@@ -34,21 +34,21 @@ def view_tasks():
 
 def mark_done():
     view_tasks()
-    index = int(input("Qaysi vazifa bajarildi? Raqamini kiriting: ")) - 1
+    index = int(input("Which task was done? Input task number: ")) - 1
     if 0 <= index < len(tasks):
         tasks[index]["done"] = True
-        print("👍 Vazifa bajarildi deb belgilandi.")
+        print("👍 Task done.")
     else:
-        print("⚠️ Noto‘g‘ri raqam.")
+        print("⚠️ Invalid number.")
 
 def remove_task():    
     view_tasks()
-    index = int(input("Qaysi vazifani o‘chirishni xohlaysiz? Raqamini kiriting: ")) - 1
+    index = int(input("Which task do you want to delete ? Input task number: ")) - 1
     if 0 <= index < len(tasks):
         task = tasks.pop(index)
-        print(f"✅ Vazifa '{task['text']}' ro‘yxatdan o‘chirildi.") 
+        print(f"✅ Task '{task['text']}' deletet from tasks list.") 
     else:
-        print("⚠️ Noto‘g‘ri raqam.")
+        print("⚠️ Invalid number.")
 
 while True:
     show_menu()
